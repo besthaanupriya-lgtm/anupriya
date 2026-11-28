@@ -1,44 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DriveSafe | Driver Monitoring</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DriveAware driver monitoring and road-safety portfolio prototype">
+<title>DriveAware | Driver Safety Console</title>
 <style>
-:root{--bg:#0b1220;--panel:#121d30;--muted:#9aabc3;--text:#eef4ff;--green:#38d39f;--amber:#ffbd59;--red:#ff657a}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,Arial;background:linear-gradient(135deg,#0b1220,#14243b);color:var(--text)}
-header{padding:24px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263650}
-.brand{font-size:22px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--green)}.pill{border:1px solid #34516a;border-radius:30px;padding:7px 12px;color:var(--muted);font-size:12px}
-main{max-width:1100px;margin:32px auto;padding:0 20px}.intro h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px}.intro p{color:var(--muted);margin:0 0 26px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:rgba(18,29,48,.94);border:1px solid #263650;border-radius:18px;padding:20px;box-shadow:0 15px 40px #0002}.wide{grid-column:span 2}.label{color:var(--muted);font-size:13px}.value{font-size:30px;font-weight:750;margin:7px 0}.status{font-weight:700;color:var(--green)}.status.warn{color:var(--amber)}.status.danger{color:var(--red)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{background:var(--green);color:#071a17;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}button.secondary{background:#263650;color:var(--text)}button:focus{outline:2px solid white;outline-offset:3px}
-.meter{height:10px;background:#263650;border-radius:20px;overflow:hidden;margin:12px 0}.meter i{display:block;height:100%;width:94%;background:var(--green);transition:width .3s}
-.log{padding:10px 0;border-bottom:1px solid #263650;color:var(--muted);font-size:13px}.log b{color:var(--text)}
-.camera{height:170px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#29465d,#101a2a 65%);display:grid;place-items:center;color:#c5d8ec;text-align:center;padding:15px}
-footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
-@media(max-width:750px){.grid{grid-template-columns:1fr}.wide{grid-column:span 1}header{padding:18px 20px}}
+:root{--bg:#0b1220;--surface:#121d2e;--surface2:#17263b;--line:#263951;--text:#edf4ff;--muted:#9aabc0;--cyan:#48d6c5;--green:#4ade9b;--amber:#ffc46b;--red:#ff7185;--blue:#7aa8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -20%,#1c3850 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:0 24px}
+.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-size:21px;font-weight:850;letter-spacing:.2px}.brand span{color:var(--cyan)}.topright{display:flex;gap:10px;align-items:center}.tag{font-size:11px;letter-spacing:.7px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:30px}
+main{padding:30px 0 46px}.heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.heading h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:7px 0}.heading p{color:var(--muted);margin:0;max-width:680px}.live{display:flex;align-items:center;gap:8px;color:var(--green);font-size:12px;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.card{background:linear-gradient(160deg,#17263a,#111c2d);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 12px 32px #0002}.statlabel{font-size:12px;color:var(--muted)}.statvalue{font-size:29px;font-weight:800;margin:5px 0}.sub{font-size:11px;color:var(--muted)}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:15px}.card h2{font-size:16px;margin:0 0 5px}.desc{font-size:12px;color:var(--muted);margin:0 0 16px}.monitor{min-height:230px;border-radius:13px;border:1px solid #2a4560;background:radial-gradient(ellipse at 50% 42%,#24445a,#101c2c 68%);display:grid;place-items:center;text-align:center;padding:24px;position:relative;overflow:hidden}.monitor:before,.monitor:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #4b829066;border-radius:50%}.monitor:after{width:250px;height:250px}.scan{font-size:38px;color:var(--cyan)}.monitor strong{display:block;font-size:15px;margin-top:8px}.monitor small{color:#b6c9db;display:block;margin-top:5px}.monitor .corner{position:absolute;top:12px;left:13px;font-size:10px;color:#9ab6cc;letter-spacing:1px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--cyan);color:#071b22;font-weight:800}.btn.alt{background:#243850;color:var(--text);border:1px solid #38516b}.btn.danger{background:#512637;color:#ffdce2;border:1px solid #824354}.btn:focus,input:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}
+.scoreline{display:flex;justify-content:space-between;align-items:center;margin-top:17px;font-size:12px;color:var(--muted)}.bar{height:9px;background:#263951;border-radius:20px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:94%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:20px;transition:width .3s}
+.statusbox{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.statusbox strong{font-size:13px}.statusbox small{display:block;color:var(--muted);font-size:11px}.badge{font-size:10px;font-weight:800;padding:5px 8px;border-radius:30px;background:#143c36;color:var(--green);white-space:nowrap}.badge.warn{background:#49371d;color:var(--amber)}.badge.bad{background:#4c2631;color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{background:#0c1727;color:var(--text);border:1px solid #344a63;border-radius:9px;padding:10px;width:100%}
+.events{max-height:225px;overflow:auto}.event{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:12px}.event span{color:var(--muted);font-size:11px}.empty{color:var(--muted);font-size:12px;padding:15px 0}
+.note{border:1px solid #66502b;background:#302719;color:#f4d8a7;border-radius:12px;padding:13px;font-size:11px;margin-top:16px}.foot{color:#8193aa;text-align:center;font-size:11px;padding:22px 0 28px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:560px){.shell{padding:0 15px}.heading{display:block}.live{margin-top:12px}.grid2{grid-template-columns:1fr}.tag{display:none}.stats{gap:9px}.card{padding:15px}}
 </style></head>
 <body>
-<header><div class="brand">Drive<span>Safe</span></div><div class="pill">DEMO MODE · SIMULATED DATA</div></header>
-<main><section class="intro"><h1>Driver Monitoring Dashboard</h1><p>A prototype dashboard to demonstrate driver attention, fatigue alerts and trip safety monitoring.</p></section>
-<section class="grid">
-<div class="card"><div class="label">Driver attention</div><div class="value" id="attention">94%</div><div class="status" id="attentionStatus">● Focused</div><div class="meter"><i id="attentionBar"></i></div><div class="label">Simulated attention score</div></div>
-<div class="card"><div class="label">Fatigue status</div><div class="value" id="fatigue">Low</div><div class="status" id="fatigueStatus">● No fatigue alert</div><p class="label">Based on demo input only</p></div>
-<div class="card"><div class="label">Safety alerts</div><div class="value" id="alertCount">0</div><div class="label">Alerts generated this session</div></div>
-<div class="card wide"><div class="label">Monitoring preview</div><div class="camera"><div>▣<br><b>Camera feed placeholder</b><br><small>Connect a permitted camera and validated detection model for real monitoring.</small></div></div><div class="actions"><button onclick="simulate('normal')">Simulate focused driver</button><button class="secondary" onclick="simulate('drowsy')">Simulate drowsiness</button><button class="secondary" onclick="simulate('distraction')">Simulate distraction</button></div></div>
-<div class="card"><div class="label">Recent activity</div><div id="logs"><div class="log"><b>System ready</b><br>Demo monitoring session started</div></div><div class="actions"><button class="secondary" onclick="resetDemo()">Reset demo</button></div></div>
-</section></main>
-<footer>DriveSafe prototype · Not a certified driver-safety device. Do not use for real-time driving decisions.</footer>
+<header class="top shell"><div class="brand">Drive<span>Aware</span></div><div class="topright"><span class="tag">PORTFOLIO PROTOTYPE</span><span class="live"><i class="dot"></i> DEMO SYSTEM</span></div></header>
+<main class="shell">
+<section class="heading"><div><div class="eyebrow">Road safety technology</div><h1>Driver Monitoring Console</h1><p>A demonstration interface for understanding driver attention, fatigue indicators and safety events. All readings on this page are simulated.</p></div><div class="live"><i class="dot"></i><span id="sessionState">Session ready</span></div></section>
+<section class="stats">
+<div class="card"><div class="statlabel">Attention score</div><div class="statvalue" id="attentionValue">94%</div><div class="sub good" id="attentionLabel">● Focused</div></div>
+<div class="card"><div class="statlabel">Fatigue indicator</div><div class="statvalue" id="fatigueValue">Low</div><div class="sub good" id="fatigueLabel">Within demo threshold</div></div>
+<div class="card"><div class="statlabel">Distraction events</div><div class="statvalue" id="distractionValue">0</div><div class="sub">This demo session</div></div>
+<div class="card"><div class="statlabel">Total safety alerts</div><div class="statvalue" id="alertValue">0</div><div class="sub">Generated by simulation</div></div>
+</section>
+<section class="layout">
+<div class="card"><h2>Monitoring preview</h2><p class="desc">Camera area placeholder · No camera is accessed in this prototype</p>
+<div class="monitor"><span class="corner">MONITORING VIEW / SIMULATED</span><div><div class="scan">◎</div><strong id="monitorTitle">Driver attention is normal</strong><small id="monitorText">Select a simulation below to explore safety events.</small></div></div>
+<div class="controls"><button class="btn" onclick="simulate('focused')">Simulate focused</button><button class="btn alt" onclick="simulate('drowsy')">Simulate drowsiness</button><button class="btn alt" onclick="simulate('distracted')">Simulate distraction</button><button class="btn danger" onclick="resetSession()">Reset session</button></div>
+<div class="scoreline"><span>Attention confidence (demo)</span><strong id="scoreText">94 / 100</strong></div><div class="bar"><i id="scoreBar"></i></div>
+<div class="statusbox"><div><strong>Current safety state</strong><small id="stateDescription">No simulated risk detected</small></div><span class="badge" id="stateBadge">NORMAL</span></div>
+</div>
+<div class="card"><h2>Session controls</h2><p class="desc">Configure the thresholds used by the simulation.</p>
+<div class="field"><label for="threshold">Attention warning threshold (%)</label><input id="threshold" type="number" min="10" max="90" value="60"></div>
+<div class="field"><label for="alertMode">Alert preference</label><select id="alertMode"><option value="visual">Visual alert only</option><option value="quiet">Quiet mode (log only)</option></select></div>
+<div class="controls"><button class="btn" onclick="applySettings()">Apply settings</button></div>
+<div class="statusbox"><div><strong>Session duration</strong><small>Time since page opened</small></div><strong id="duration">00:00</strong></div>
+<div class="statusbox"><div><strong>Monitoring mode</strong><small>Prototype simulation</small></div><span class="badge">OFFLINE</span></div>
+<div class="note"><b>Safety note:</b> This is an educational prototype, not a certified driver-monitoring system. Never use simulated scores for driving decisions.</div>
+</div>
+</section>
+<section class="grid2">
+<div class="card"><h2>Safety event history</h2><p class="desc">Events generated during this browser session.</p><div class="events" id="eventList"><div class="empty">No events yet. Start a simulation to see the event log.</div></div></div>
+<div class="card"><h2>How the proposed system works</h2><p class="desc">Conceptual workflow for a future computer-vision implementation.</p>
+<div class="statusbox"><div><strong>1. Video input</strong><small>Camera frames captured with consent</small></div><span class="badge">INPUT</span></div>
+<div class="statusbox"><div><strong>2. Face & eye analysis</strong><small>Detect face, eye state and head pose</small></div><span class="badge">VISION</span></div>
+<div class="statusbox"><div><strong>3. Risk estimation</strong><small>Evaluate indicators over time</small></div><span class="badge warn">ANALYSIS</span></div>
+<div class="statusbox"><div><strong>4. Alert & record</strong><small>Notify driver and record event</small></div><span class="badge">OUTPUT</span></div>
+</div>
+</section>
+<footer class="foot">DriveAware · Driver Monitoring & Alert System · Front-end portfolio prototype</footer>
+</main>
 <script>
-let alerts=0;const logs=document.getElementById('logs');
-function addLog(message){const item=document.createElement('div');item.className='log';const time=new Date().toLocaleTimeString();item.innerHTML='<b>'+message+'</b><br>'+time;logs.prepend(item)}
-function simulate(type){let score,fatigue,status,message;
-if(type==='drowsy'){score=28;fatigue='High';status='danger';message='Drowsiness warning triggered';}
-else if(type==='distraction'){score=52;fatigue='Moderate';status='warn';message='Distraction warning triggered';}
-else{score=96;fatigue='Low';status='';message='Driver attention is normal';}
-document.getElementById('attention').textContent=score+'%';document.getElementById('attentionBar').style.width=score+'%';
-document.getElementById('attentionStatus').textContent=score<40?'● Attention critical':score<70?'● Attention reduced':'● Focused';
-document.getElementById('attentionStatus').className='status '+status;
-document.getElementById('fatigue').textContent=fatigue;document.getElementById('fatigueStatus').textContent=type==='normal'?'● No fatigue alert':'● Demo alert generated';document.getElementById('fatigueStatus').className='status '+status;
-if(type!=='normal'){alerts++;document.getElementById('alertCount').textContent=alerts}addLog(message)}
-function resetDemo(){alerts=0;document.getElementById('alertCount').textContent='0';simulate('normal');logs.innerHTML='';addLog('Demo reset');}
+let alerts=0,distractions=0,started=Date.now(),threshold=60;
+const $=id=>document.getElementById(id);
+function addEvent(title,kind){const empty=$('eventList').querySelector('.empty');if(empty)empty.remove();const row=document.createElement('div');row.className='event';const left=document.createElement('strong');left.textContent=title;const right=document.createElement('span');right.textContent=new Date().toLocaleTimeString()+' · '+kind;row.append(left,right);$('eventList').prepend(row)}
+function simulate(kind){let score,fatigue,title,description,badge,label;
+if(kind==='drowsy'){score=24;fatigue='High';title='Possible drowsiness detected';description='Demo fatigue indicator crossed the alert threshold';badge='HIGH RISK';label='bad';alerts++}
+else if(kind==='distracted'){score=48;fatigue='Moderate';title='Driver distraction detected';description='Demo attention score has reduced';badge='ATTENTION';label='warn';alerts++;distractions++}
+else{score=96;fatigue='Low';title='Driver attention is normal';description='No simulated risk detected';badge='NORMAL';label='good'}
+$('attentionValue').textContent=score+'%';$('attentionLabel').textContent=score<threshold?'● Below configured threshold':'● '+(score<70?'Attention reduced':'Focused');$('attentionLabel').className='sub '+label;
+$('fatigueValue').textContent=fatigue;$('fatigueLabel').textContent=fatigue==='Low'?'Within demo threshold':'Demo indicator elevated';$('fatigueLabel').className='sub '+label;
+$('distractionValue').textContent=distractions;$('alertValue').textContent=alerts;$('monitorTitle').textContent=title;$('monitorText').textContent=description;$('scoreText').textContent=score+' / 100';$('scoreBar').style.width=score+'%';$('scoreBar').style.background=label==='bad'?'var(--red)':label==='warn'?'var(--amber)':'linear-gradient(90deg,var(--cyan),var(--green))';
+$('stateDescription').textContent=description;$('stateBadge').textContent=badge;$('stateBadge').className='badge '+(label==='good'?'':label);
+$('sessionState').textContent='Simulation active';if(kind!=='focused'&&$('alertMode').value==='visual')$('monitorText').textContent+=' · Visual alert logged';addEvent(title,kind.toUpperCase())}
+function applySettings(){threshold=Math.max(10,Math.min(90,Number($('threshold').value)||60));$('threshold').value=threshold;addEvent('Settings updated · threshold '+threshold+'%','CONFIG')}
+function resetSession(){alerts=0;distractions=0;$('eventList').innerHTML='<div class="empty">No events yet. Start a simulation to see the event log.</div>';$('alertValue').textContent='0';$('distractionValue').textContent='0';$('sessionState').textContent='Session reset';simulate('focused');$('sessionState').textContent='Session ready'}
+setInterval(()=>{const s=Math.floor((Date.now()-started)/1000);$('duration').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
 </script></body></html>
