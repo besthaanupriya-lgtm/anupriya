@@ -1,19 +1,46 @@
-# Urban Issue Reporting & Resolution App
+# CivicConnect — Urban Issue Reporting & Resolution App
 
-A simple community portal prototype for reporting neighbourhood issues and tracking their status.
+## Overview
+CivicConnect is a responsive community portal prototype for reporting neighbourhood issues and following their status.
 
-## Features
-- Submit issue title, category, location, and description
-- View submitted community reports
-- Track open and resolved counts
-- Mark reports resolved or reopen them
-- Save demo reports in browser localStorage
+## Problem statement
+Residents need a simple way to describe civic problems and see whether reports are open, being addressed or resolved.
+
+## Goals
+- Make issue reporting simple.
+- Organise reports by category, priority and location.
+- Make status changes visible.
+- Provide basic search and reporting tools.
+
+## Features implemented
+- Report form with required-field validation
+- Categories: roads, street lights, water, waste, drainage, public safety and other
+- Low, Medium and High priority
+- Open, In Progress and Resolved workflow
+- Search by report text and location
+- Category and status filters
+- Dashboard counts
+- Sample report loader
+- Delete action with confirmation
+- CSV export
+- Browser localStorage persistence
+
+## Workflow
+Citizen enters issue → form validates details → report appears in tracker → status advances → summary counts update → reports can be exported.
+
+## Technology
+HTML5, CSS3, vanilla JavaScript, localStorage and browser Blob API.
 
 ## Run
-Open `index.html` in a modern web browser. No installation is required.
+Open `index.html` in a modern browser. No installation is needed.
 
-## Technologies
-HTML5, CSS3, Vanilla JavaScript, browser localStorage.
+## Current scope and limitations
+Data is saved only in the current browser profile. There is no login, server API, shared database, photo upload or municipal authority integration. Do not submit sensitive personal data.
 
-## Limitations
-Reports are stored locally in the current browser only. This prototype is not connected to a server or municipal authority. A production version would need user authentication, a backend API, database, moderation, and official authority integration.
+## Future enhancements
+- Add secure citizen and administrator accounts.
+- Build REST APIs and a database.
+- Add validated photo attachments.
+- Add assignment, comments and notifications.
+- Add audit logs and role-based access.
+- Integrate only with authorised municipal systems.
