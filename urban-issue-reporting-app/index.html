@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivicFix | Report Local Issues</title>
+<style>
+:root{--ink:#17243a;--muted:#65748a;--bg:#f3f6fb;--blue:#315efb;--line:#e2e8f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Arial}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px max(22px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center}.logo{font-weight:850;font-size:22px}.logo span{color:var(--blue)}.tag{font-size:12px;color:var(--muted);background:#eef2ff;padding:7px 12px;border-radius:30px}
+main{max-width:1050px;margin:34px auto;padding:0 20px}.hero{background:linear-gradient(115deg,#203d91,#4778ff);color:#fff;border-radius:22px;padding:30px;margin-bottom:22px}.hero h1{font-size:clamp(27px,4vw,39px);margin:0 0 8px}.hero p{margin:0;color:#e0e8ff}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #18315b0b}.panel h2{font-size:19px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #d6deea;border-radius:10px;padding:11px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:85px;resize:vertical}button{background:var(--blue);color:white;border:0;padding:11px 16px;border-radius:10px;font-weight:750;cursor:pointer;margin-top:14px}button:hover{filter:brightness(.94)}.stats{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}.stat{background:#f4f7ff;border-radius:12px;padding:11px 14px;flex:1;min-width:90px}.stat b{display:block;font-size:22px}.stat small{color:var(--muted)}
+.issue{border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0}.issue h3{margin:0 0 4px;font-size:16px}.issue p{margin:4px 0;color:var(--muted);font-size:13px}.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.badge{font-size:11px;padding:4px 8px;border-radius:20px;background:#edf2ff;color:#3152c9;font-weight:700}.badge.done{background:#e5f8ef;color:#14764a}.empty{color:var(--muted);padding:24px;text-align:center}
+#notice{color:#14764a;font-size:13px;margin-top:10px;min-height:18px}footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}header{padding:16px 20px}}
+</style></head><body>
+<header><div class="logo">Civic<span>Fix</span></div><div class="tag">COMMUNITY ISSUE PORTAL · DEMO</div></header>
+<main><section class="hero"><h1>Make your neighbourhood better.</h1><p>Report public issues, follow their status and help your community take action.</p></section>
+<section class="layout"><div class="panel"><h2>Report an issue</h2><form id="reportForm">
+<label for="title">Issue title</label><input id="title" required maxlength="70" placeholder="e.g. Street light not working">
+<label for="category">Category</label><select id="category" required><option value="">Choose category</option><option>Road damage</option><option>Street lighting</option><option>Water supply</option><option>Waste management</option><option>Drainage</option><option>Other</option></select>
+<label for="location">Location / area</label><input id="location" required maxlength="100" placeholder="Area or street name">
+<label for="description">Description</label><textarea id="description" required maxlength="500" placeholder="Explain the issue briefly"></textarea>
+<button type="submit">Submit report</button><div id="notice" role="status"></div></form></div>
+<div class="panel"><h2>Community reports</h2><div class="stats"><div class="stat"><b id="total">0</b><small>Total reports</small></div><div class="stat"><b id="open">0</b><small>Open</small></div><div class="stat"><b id="resolved">0</b><small>Resolved</small></div></div>
+<div id="issues"><div class="empty">No reports yet. Submit the first community issue.</div></div></div></section></main>
+<footer>CivicFix prototype · Reports are stored only in this browser using local storage. This is not connected to a municipal authority.</footer>
+<script>
+const key='civicfix-reports-v1';let reports=[];try{reports=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){reports=[]}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(key,JSON.stringify(reports));render()}
+function render(){document.getElementById('total').textContent=reports.length;document.getElementById('open').textContent=reports.filter(x=>!x.done).length;document.getElementById('resolved').textContent=reports.filter(x=>x.done).length;const root=document.getElementById('issues');if(!reports.length){root.innerHTML='<div class="empty">No reports yet. Submit the first community issue.</div>';return}
+root.innerHTML=reports.slice().reverse().map((x,i)=>'<article class="issue"><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p><div class="meta"><span class="badge">'+esc(x.category)+'</span><span class="badge">'+esc(x.location)+'</span><span class="badge '+(x.done?'done':'')+'">'+(x.done?'Resolved':'Open')+'</span></div><button type="button" onclick="toggleStatus(\''+x.id+'\')">'+(x.done?'Reopen':'Mark resolved')+'</button></article>').join('')}
+function toggleStatus(id){reports=reports.map(x=>x.id===id?{...x,done:!x.done}:x);save()}
+document.getElementById('reportForm').addEventListener('submit',e=>{e.preventDefault();const item={id:Date.now().toString(),title:title.value.trim(),category:category.value,location:location.value.trim(),description:description.value.trim(),done:false};reports.push(item);save();e.target.reset();document.getElementById('notice').textContent='Your report has been added to this demo.'});
+render();
+</script></body></html>
