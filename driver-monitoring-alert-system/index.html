@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DriveSafe | Driver Monitoring</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--muted:#9aabc3;--text:#eef4ff;--green:#38d39f;--amber:#ffbd59;--red:#ff657a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,Arial;background:linear-gradient(135deg,#0b1220,#14243b);color:var(--text)}
+header{padding:24px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263650}
+.brand{font-size:22px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--green)}.pill{border:1px solid #34516a;border-radius:30px;padding:7px 12px;color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:32px auto;padding:0 20px}.intro h1{font-size:clamp(28px,4vw,42px);margin:0 0 8px}.intro p{color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:rgba(18,29,48,.94);border:1px solid #263650;border-radius:18px;padding:20px;box-shadow:0 15px 40px #0002}.wide{grid-column:span 2}.label{color:var(--muted);font-size:13px}.value{font-size:30px;font-weight:750;margin:7px 0}.status{font-weight:700;color:var(--green)}.status.warn{color:var(--amber)}.status.danger{color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{background:var(--green);color:#071a17;border:0;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}button.secondary{background:#263650;color:var(--text)}button:focus{outline:2px solid white;outline-offset:3px}
+.meter{height:10px;background:#263650;border-radius:20px;overflow:hidden;margin:12px 0}.meter i{display:block;height:100%;width:94%;background:var(--green);transition:width .3s}
+.log{padding:10px 0;border-bottom:1px solid #263650;color:var(--muted);font-size:13px}.log b{color:var(--text)}
+.camera{height:170px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#29465d,#101a2a 65%);display:grid;place-items:center;color:#c5d8ec;text-align:center;padding:15px}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.wide{grid-column:span 1}header{padding:18px 20px}}
+</style></head>
+<body>
+<header><div class="brand">Drive<span>Safe</span></div><div class="pill">DEMO MODE · SIMULATED DATA</div></header>
+<main><section class="intro"><h1>Driver Monitoring Dashboard</h1><p>A prototype dashboard to demonstrate driver attention, fatigue alerts and trip safety monitoring.</p></section>
+<section class="grid">
+<div class="card"><div class="label">Driver attention</div><div class="value" id="attention">94%</div><div class="status" id="attentionStatus">● Focused</div><div class="meter"><i id="attentionBar"></i></div><div class="label">Simulated attention score</div></div>
+<div class="card"><div class="label">Fatigue status</div><div class="value" id="fatigue">Low</div><div class="status" id="fatigueStatus">● No fatigue alert</div><p class="label">Based on demo input only</p></div>
+<div class="card"><div class="label">Safety alerts</div><div class="value" id="alertCount">0</div><div class="label">Alerts generated this session</div></div>
+<div class="card wide"><div class="label">Monitoring preview</div><div class="camera"><div>▣<br><b>Camera feed placeholder</b><br><small>Connect a permitted camera and validated detection model for real monitoring.</small></div></div><div class="actions"><button onclick="simulate('normal')">Simulate focused driver</button><button class="secondary" onclick="simulate('drowsy')">Simulate drowsiness</button><button class="secondary" onclick="simulate('distraction')">Simulate distraction</button></div></div>
+<div class="card"><div class="label">Recent activity</div><div id="logs"><div class="log"><b>System ready</b><br>Demo monitoring session started</div></div><div class="actions"><button class="secondary" onclick="resetDemo()">Reset demo</button></div></div>
+</section></main>
+<footer>DriveSafe prototype · Not a certified driver-safety device. Do not use for real-time driving decisions.</footer>
+<script>
+let alerts=0;const logs=document.getElementById('logs');
+function addLog(message){const item=document.createElement('div');item.className='log';const time=new Date().toLocaleTimeString();item.innerHTML='<b>'+message+'</b><br>'+time;logs.prepend(item)}
+function simulate(type){let score,fatigue,status,message;
+if(type==='drowsy'){score=28;fatigue='High';status='danger';message='Drowsiness warning triggered';}
+else if(type==='distraction'){score=52;fatigue='Moderate';status='warn';message='Distraction warning triggered';}
+else{score=96;fatigue='Low';status='';message='Driver attention is normal';}
+document.getElementById('attention').textContent=score+'%';document.getElementById('attentionBar').style.width=score+'%';
+document.getElementById('attentionStatus').textContent=score<40?'● Attention critical':score<70?'● Attention reduced':'● Focused';
+document.getElementById('attentionStatus').className='status '+status;
+document.getElementById('fatigue').textContent=fatigue;document.getElementById('fatigueStatus').textContent=type==='normal'?'● No fatigue alert':'● Demo alert generated';document.getElementById('fatigueStatus').className='status '+status;
+if(type!=='normal'){alerts++;document.getElementById('alertCount').textContent=alerts}addLog(message)}
+function resetDemo(){alerts=0;document.getElementById('alertCount').textContent='0';simulate('normal');logs.innerHTML='';addLog('Demo reset');}
+</script></body></html>
